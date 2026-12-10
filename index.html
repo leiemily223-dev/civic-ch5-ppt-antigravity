@@ -3970,7 +3970,7 @@
     const n1 = document.getElementById('stuNameInput1'); if (n1) stuOptName1 = n1.value;
     const pEl = document.getElementById('stuLoginPreview'); if (!pEl) return;
     const d = formatPairDisplayName();
-    pEl.textContent = d ? `登入身分預覽：👤 ${d}` : '請先點選你的座號（1–16 號）或「體驗帳號」';
+    pEl.textContent = d ? `登入身分預覽：👤 ${d}` : '請先點選你的座號（1–16 號）';
   };
   window.stuPickSeatMember = function(memberIdx, seatVal, btn) {
     stuSeat1 = String(seatVal);
@@ -3983,7 +3983,7 @@
     const codeInput = codeEl ? codeEl.value.trim() : roomCode;
     const n1 = document.getElementById('stuNameInput1'); if (n1) stuOptName1 = n1.value.trim();
     if (!codeInput) { showToast('請輸入課室碼！', 'warn'); return; }
-    if (!stuSeat1 && !stuOptName1) { showToast('請先點選你的座號或「體驗帳號」！', 'warn'); return; }
+    if (!stuSeat1 && !stuOptName1) { showToast('請先點選你的座號（1–16 號）！', 'warn'); return; }
     roomCode = codeInput; stuName = formatPairDisplayName(); stuJoined = true;
     document.getElementById('stuHeaderName').textContent = `👤 ${stuName}`;
     document.getElementById('simHeaderName').textContent = `👤 ${stuName}`;
@@ -4148,16 +4148,15 @@
         const num = String(i + 1);
         return `<button type="button" class="seat-btn seat-btn-m1${stuSeat1 === num ? ' picked' : ''}" onclick="stuPickSeatMember(1, '${num}', this)">${num}</button>`;
       }).join('');
-      const previewText = formatPairDisplayName() ? `登入身分預覽：👤 ${formatPairDisplayName()}` : '請先點選你的座號（1–16 號）或「體驗帳號」';
+      const previewText = formatPairDisplayName() ? `登入身分預覽：👤 ${formatPairDisplayName()}` : '請先點選你的座號（1–16 號）';
       area.innerHTML = `
         <div class="stu-slide-frame" style="max-width:620px; margin:8px auto; text-align:center; gap:14px;">
           <div style="font-size:42px;">🎒</div>
-          <h2 style="font-size:23px; font-weight:900; color:#78350F;">學生／觀課老師登入（一人一台 iPad）</h2>
+          <h2 style="font-size:23px; font-weight:900; color:#78350F;">學生登入（一人一台 iPad）</h2>
           ${(hasUrlRoom || stuViewMode === 'sim') ? `<div style="background:#DCFCE7; color:#166534; font-weight:900; font-size:14px; padding:5px 14px; border-radius:999px; display:inline-block; margin:0 auto;">✔ 已自動配對課室（免輸密碼）</div>` : `<input id="stuRoomInput" class="stu-input" placeholder="4 位課室碼" value="${roomCode}">`}
           <div style="background:#FFFBEB; border:2px solid #FCD34D; border-radius:14px; padding:12px; text-align:left; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:16px; font-weight:900; color:#C2410C;">👤 點選你的座號（1–16 號）或「體驗帳號」</div>
+            <div style="font-size:16px; font-weight:900; color:#C2410C;">👤 點選你的座號（1–16 號）</div>
             <div class="seat-grid">${seatBtns1}</div>
-            <button type="button" class="seat-btn seat-btn-m1${stuSeat1 === '體驗帳號' ? ' picked' : ''}" style="width:100%; padding:10px 14px; font-size:16px; font-weight:900; border-style:dashed;" onclick="stuPickSeatMember(1, '體驗帳號', this)">🎓 體驗帳號（觀課老師專用）</button>
             <input id="stuNameInput1" class="stu-input" style="font-size:16px; padding:10px 12px;" placeholder="輸入你的姓名（選填）" value="${stuOptName1.replace(/"/g, '&quot;')}" oninput="stuUpdateLoginPreview()">
           </div>
           <div id="stuLoginPreview" style="font-size:16px; font-weight:900; color:#C2410C; background:#FFFBEB; padding:9px 12px; border-radius:10px; border:1.5px solid #F59E0B;">${previewText}</div>
